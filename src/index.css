@@ -12,8 +12,8 @@
   --ink-primary: #171b19;
   --ink-muted: #6a706b;
   --ink-ivory: #f6f3ec;
-  --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
 }
 
 @layer base {
@@ -43,6 +43,12 @@
 
 .font-serif-editorial {
   font-family: var(--font-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.font-num {
+  font-family: var(--font-sans);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 /* Subtle architectural paper grain overlay */

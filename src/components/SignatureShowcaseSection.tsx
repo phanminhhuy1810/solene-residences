@@ -207,7 +207,7 @@ export const SignatureShowcaseSection: React.FC<SignatureShowcaseSectionProps> =
         <span className="block text-[10px] tracking-[0.26em] uppercase text-[#C8A97E] mb-2">
           TINH HOA KHÔNG GIAN
         </span>
-        <h2 className="text-3xl sm:text-5xl font-light tracking-[-0.02em]">
+        <h2 className="font-serif-editorial text-3xl sm:text-5xl font-medium tracking-[-0.02em]">
           Không gian tiêu biểu
         </h2>
       </div>
@@ -286,7 +286,7 @@ export const SignatureShowcaseSection: React.FC<SignatureShowcaseSectionProps> =
             <span className="text-[10px] tracking-[0.24em] uppercase text-[#C8A97E] font-medium">
               {current.category}
             </span>
-            <h3 className="text-3xl sm:text-5xl font-light tracking-[-0.02em] text-[#F6F3EC] mt-2">
+            <h3 className="text-3xl sm:text-5xl font-medium tracking-[-0.02em] text-[#F6F3EC] mt-2">
               {current.title}
             </h3>
             <p className="text-xs sm:text-sm text-[#F6F3EC]/85 mt-2.5 leading-relaxed max-w-md">
@@ -355,7 +355,7 @@ export const SignatureShowcaseSection: React.FC<SignatureShowcaseSectionProps> =
                 <span className="block text-[9px] tracking-[0.2em] uppercase text-[#C8A97E]">
                   TIẾP THEO
                 </span>
-                <span className="block text-xs font-light text-[#F6F3EC] mt-0.5 leading-snug">
+                <span className="block text-xs font-medium text-[#F6F3EC] mt-0.5 leading-snug">
                   {nextSpace.title}
                 </span>
               </div>

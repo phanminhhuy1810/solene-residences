@@ -72,7 +72,7 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
       </svg>
       {showWordmark && (
         <span
-          className={`font-serif-editorial font-normal lowercase leading-none ${wordSize} ${textColor}`}
+          className={`font-serif-editorial font-semibold lowercase leading-none ${wordSize} ${textColor}`}
         >
           solène
         </span>

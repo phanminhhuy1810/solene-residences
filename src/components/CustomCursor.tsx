@@ -57,8 +57,10 @@ export const CustomCursor: React.FC = () => {
       aria-hidden="true"
       className="fixed top-0 left-0 z-[120] pointer-events-none hidden lg:flex items-center justify-center transition-[width,height,background-color,border-color] duration-300 ease-out"
       style={{
-        width: label ? '92px' : '26px',
+        width: label ? 'auto' : '26px',
+        minWidth: label ? '96px' : '26px',
         height: label ? '34px' : '26px',
+        padding: label ? '0 16px' : '0',
         borderRadius: '999px',
         backgroundColor: label ? 'rgba(18, 53, 44, 0.88)' : 'transparent',
         border: label

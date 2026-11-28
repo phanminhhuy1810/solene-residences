@@ -30,10 +30,10 @@ export const PreloaderArch: React.FC<PreloaderArchProps> = ({ onComplete }) => {
 
   useEffect(() => {
     if (!containerRef.current || !archHoleRef.current) return;
+
     const ctx = gsap.context(() => {
       const counter = { val: 0 };
 
-      // Prepare live stroke-draw lengths for the double-arch monogram
       const outerLen = outerLogoRef.current?.getTotalLength() ?? 100;
       const innerLen = innerLogoRef.current?.getTotalLength() ?? 70;
       gsap.set(outerLogoRef.current, {
@@ -45,7 +45,6 @@ export const PreloaderArch: React.FC<PreloaderArchProps> = ({ onComplete }) => {
         strokeDashoffset: innerLen,
       });
 
-      // Keep the arch doorway tucked completely below the viewport initially
       gsap.set(archHoleRef.current, {
         y: 620,
         scale: 0.78,
@@ -65,13 +64,13 @@ export const PreloaderArch: React.FC<PreloaderArchProps> = ({ onComplete }) => {
         },
       });
 
-      // 0.00s -> 2.15s: Unhurried architectural calibration sweep 0 -> 100%
+      // 0.00s -> 3.20s: Slow, tactile architectural calibration sweep 0 -> 100%
       tl.to(
         counter,
         {
           val: 100,
-          duration: 2.15,
-          ease: 'power2.inOut',
+          duration: 3.2,
+          ease: 'power1.inOut',
           onUpdate: () => {
             const pct = Math.round(counter.val);
             if (counterRef.current) {
@@ -94,56 +93,56 @@ export const PreloaderArch: React.FC<PreloaderArchProps> = ({ onComplete }) => {
       )
         .to(
           fillBarRef.current,
-          { scaleX: 1, duration: 2.15, ease: 'power2.inOut' },
+          { scaleX: 1, duration: 3.2, ease: 'power1.inOut' },
           0
         )
         .to(
           diamondRef.current,
-          { left: '100%', duration: 2.15, ease: 'power2.inOut' },
+          { left: '100%', duration: 3.2, ease: 'power1.inOut' },
           0
         )
         .to(
           outerLogoRef.current,
-          { strokeDashoffset: 0, duration: 1.65, ease: 'power2.out' },
-          0.1
+          { strokeDashoffset: 0, duration: 2.35, ease: 'power2.out' },
+          0.12
         )
         .to(
           innerLogoRef.current,
-          { strokeDashoffset: 0, duration: 1.55, ease: 'power2.out' },
-          0.35
+          { strokeDashoffset: 0, duration: 2.2, ease: 'power2.out' },
+          0.42
         )
         .fromTo(
           wordmarkRef.current,
-          { letterSpacing: '0.26em', opacity: 0.55 },
+          { letterSpacing: '0.24em', opacity: 0.6 },
           {
-            letterSpacing: '0.14em',
+            letterSpacing: '0.12em',
             opacity: 1,
-            duration: 1.8,
+            duration: 2.4,
             ease: 'power2.out',
           },
-          0.1
+          0.15
         )
-        // 2.28s -> 2.60s: Fade & drift center lockup + telemetry upward BEFORE arch rises
+        // 3.35s -> 3.68s: Fade & drift center lockup + telemetry upward BEFORE arch rises
         .to(
           [lockupRef.current, telemetryTopRef.current],
           {
             opacity: 0,
             y: -22,
-            duration: 0.32,
+            duration: 0.33,
             ease: 'power2.in',
           },
-          2.28
+          3.35
         )
-        // 2.52s -> 3.12s: Grand architectural arch rises cleanly into center
+        // 3.60s -> 4.25s: Grand architectural arch rises cleanly into center
         .to(
           archHoleRef.current,
           {
             y: 0,
             scale: 1,
-            duration: 0.6,
+            duration: 0.65,
             ease: 'power3.out',
           },
-          2.52
+          3.6
         )
         .to(
           archRimRef.current,
@@ -151,21 +150,21 @@ export const PreloaderArch: React.FC<PreloaderArchProps> = ({ onComplete }) => {
             y: 0,
             scale: 1,
             opacity: 0.65,
-            duration: 0.6,
+            duration: 0.65,
             ease: 'power3.out',
           },
-          2.52
+          3.6
         )
-        // 3.28s -> 4.02s: Arch expands outward smoothly to reveal full Hero
+        // 4.40s -> 5.15s: Arch expands outward smoothly to reveal full Hero
         .to(
           [archHoleRef.current, archRimRef.current],
           {
             scale: 7.5,
             y: -140,
-            duration: 0.74,
+            duration: 0.75,
             ease: 'power4.inOut',
           },
-          3.28
+          4.4
         )
         .to(
           containerRef.current,
@@ -174,7 +173,7 @@ export const PreloaderArch: React.FC<PreloaderArchProps> = ({ onComplete }) => {
             duration: 0.22,
             ease: 'power1.out',
           },
-          3.82
+          4.95
         );
     }, containerRef);
 
@@ -238,7 +237,7 @@ export const PreloaderArch: React.FC<PreloaderArchProps> = ({ onComplete }) => {
       {/* Top Corner Architectural Telemetry */}
       <div
         ref={telemetryTopRef}
-        className="absolute top-6 sm:top-8 left-6 sm:left-12 right-6 sm:right-12 flex items-center justify-between text-[9px] sm:text-[10px] tracking-[0.26em] uppercase text-[#C8A97E]/80 pointer-events-none"
+        className="absolute top-6 sm:top-8 left-6 sm:left-12 right-6 sm:right-12 flex items-center justify-between text-[10px] sm:text-[11px] tracking-[0.26em] uppercase text-[#C8A97E]/85 font-medium pointer-events-none"
       >
         <span>10°46&apos;N · 106°43&apos;E</span>
         <span>28 DINH THỰ VEN SÔNG</span>
@@ -250,10 +249,10 @@ export const PreloaderArch: React.FC<PreloaderArchProps> = ({ onComplete }) => {
         className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-6"
       >
         {/* Live Stroke-Drawing Double-Arch Monogram + Wordmark */}
-        <div className="flex flex-col items-center gap-3 mb-9">
+        <div className="flex flex-col items-center gap-3.5 mb-10">
           <svg
-            width="42"
-            height="42"
+            width="46"
+            height="46"
             viewBox="0 0 40 40"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
@@ -262,66 +261,66 @@ export const PreloaderArch: React.FC<PreloaderArchProps> = ({ onComplete }) => {
               ref={outerLogoRef}
               d="M7 35V18C7 10.82 12.82 5 20 5C27.18 5 33 10.82 33 18V35"
               stroke="#F6F3EC"
-              strokeWidth="1.5"
+              strokeWidth="1.65"
               strokeLinecap="round"
             />
             <path
               ref={innerLogoRef}
               d="M14 35V20C14 16.686 16.686 14 20 14C23.314 14 26 16.686 26 20V35"
               stroke="#C8A97E"
-              strokeWidth="1.35"
+              strokeWidth="1.5"
               strokeLinecap="round"
             />
           </svg>
           <span
             ref={wordmarkRef}
-            className="font-serif-editorial text-3xl sm:text-4xl text-[#F6F3EC] tracking-[0.14em]"
+            className="font-serif-editorial font-semibold text-4xl sm:text-5xl text-[#F6F3EC] tracking-[0.12em]"
           >
             solène
           </span>
         </div>
 
         {/* Calibrated Champagne-Gold Progress Bar */}
-        <div className="w-[270px] sm:w-[380px]">
-          <div className="relative h-[16px] flex items-center">
-            {/* Architectural hairline base track */}
-            <div className="w-full h-[1px] bg-[#F6F3EC]/18 relative overflow-visible">
+        <div className="w-[280px] sm:w-[400px]">
+          <div className="relative h-[20px] flex items-center">
+            {/* Base track */}
+            <div className="w-full h-[2px] bg-[#F6F3EC]/18 rounded-full relative overflow-visible">
               {/* 5 Calibration ticks */}
               {[0, 25, 50, 75, 100].map((tick) => (
                 <span
                   key={tick}
-                  className="absolute top-1/2 -translate-y-1/2 w-[1px] h-2 bg-[#C8A97E]/45"
+                  className="absolute top-1/2 -translate-y-1/2 w-[1.5px] h-2.5 bg-[#C8A97E]/50"
                   style={{ left: `${tick}%` }}
                 />
               ))}
 
-              {/* Luminous fill */}
+              {/* Luminous champagne fill */}
               <div
                 ref={fillBarRef}
-                className="absolute inset-y-0 left-0 w-full h-[1.5px] -top-[0.25px] bg-gradient-to-r from-[#C8A97E]/50 via-[#C8A97E] to-[#F6F3EC] origin-left"
+                className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-[3px] rounded-full bg-gradient-to-r from-[#C8A97E]/65 via-[#C8A97E] to-[#F6F3EC] shadow-[0_0_12px_rgba(200,169,126,0.5)] origin-left"
                 style={{ transform: 'scaleX(0)' }}
               />
 
               {/* Glowing rotated diamond leading tip */}
               <div
                 ref={diamondRef}
-                className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2 h-2 rotate-45 bg-[#F6F3EC] shadow-[0_0_12px_rgba(200,169,126,0.95)]"
+                className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rotate-45 bg-[#F6F3EC] shadow-[0_0_16px_rgba(200,169,126,1)]"
                 style={{ left: '0%' }}
               />
             </div>
           </div>
 
-          {/* Poetic Phase Caption + Slender Serif Percentage */}
-          <div className="mt-3.5 flex items-baseline justify-between gap-4">
+          {/* Poetic Phase Caption + Full-Bodied Serif Percentage */}
+          <div className="mt-4 flex items-baseline justify-between gap-4">
             <span
               ref={phaseRef}
-              className="text-[9px] sm:text-[10px] tracking-[0.24em] uppercase text-[#C8A97E]"
+              className="text-[10px] sm:text-[11px] font-medium tracking-[0.22em] uppercase text-[#C8A97E]"
             >
               {PHASE_LABELS[0]}
             </span>
             <span
               ref={counterRef}
-              className="font-serif-editorial text-xl sm:text-2xl font-light text-[#F6F3EC] tabular-nums leading-none"
+              className="font-num text-2xl sm:text-3xl font-medium tracking-tight text-[#F6F3EC] leading-none"
             >
               00%
             </span>

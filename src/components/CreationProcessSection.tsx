@@ -182,7 +182,7 @@ export const CreationProcessSection: React.FC<CreationProcessSectionProps> = ({
         {/* Left Copy */}
         <div className="lg:col-span-5">
           <div className="flex items-center gap-4 mb-3">
-            <span className="font-serif-editorial text-5xl sm:text-7xl font-light text-[#C8A97E] leading-none tabular-nums">
+            <span className="font-num text-5xl sm:text-6xl font-semibold tracking-[-0.03em] text-[#C8A97E] leading-none">
               {current.num}
             </span>
             <span className="w-10 h-[1px] bg-[#C8A97E]/50" />
@@ -191,7 +191,7 @@ export const CreationProcessSection: React.FC<CreationProcessSectionProps> = ({
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-light tracking-[-0.02em] text-[#F6F3EC] leading-[1.15]">
+          <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.02em] text-[#F6F3EC] leading-[1.15]">
             {current.title}
           </h2>
           <p className="text-sm sm:text-base text-[#C8A97E] mt-2 font-light">

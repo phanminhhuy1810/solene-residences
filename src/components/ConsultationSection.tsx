@@ -49,12 +49,12 @@ export const ConsultationSection: React.FC<ConsultationSectionProps> = ({
             <span className="text-[10px] tracking-[0.26em] uppercase text-[#C8A97E] font-medium">
               THAM QUAN RIÊNG TƯ
             </span>
-            <h2 className="text-3xl sm:text-5xl lg:text-[3.35rem] font-light tracking-[-0.025em] leading-[1.12] text-[#171B19] mt-3">
+            <h2 className="text-3xl sm:text-5xl lg:text-[3.35rem] font-medium tracking-[-0.025em] leading-[1.12] text-[#171B19] mt-3">
               Cùng định hình
               <br />
               không gian sống
               <br />
-              <em className="font-serif-editorial italic font-normal text-[#12352C] text-[1.12em]">
+              <em className="font-serif-editorial italic font-semibold text-[#12352C] text-[1.08em]">
                 của riêng bạn.
               </em>
             </h2>

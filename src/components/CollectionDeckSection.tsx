@@ -181,7 +181,7 @@ export const CollectionDeckSection: React.FC<CollectionDeckSectionProps> = ({
       <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-20 px-4">
         <h2
           ref={titleRef}
-          className="text-5xl sm:text-7xl lg:text-[6.5rem] font-light tracking-[-0.03em] text-[#12352C] text-center"
+          className="font-serif-editorial text-5xl sm:text-7xl lg:text-[6.25rem] font-medium tracking-[-0.025em] text-[#12352C] text-center"
         >
           Bộ sưu tập
         </h2>
@@ -234,7 +234,7 @@ export const CollectionDeckSection: React.FC<CollectionDeckSectionProps> = ({
           <p className="text-[11px] tracking-[0.22em] uppercase text-[#C8A97E] font-medium mb-2">
             {current.subtitle}
           </p>
-          <h3 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-light tracking-[-0.02em] text-[#171B19] leading-[1.15]">
+          <h3 className="text-2xl sm:text-4xl lg:text-[2.65rem] font-medium tracking-[-0.02em] text-[#171B19] leading-[1.16]">
             {current.title}
           </h3>
           <p className="mt-3 text-xs sm:text-sm text-[#6A706B] line-clamp-2 max-w-sm">
@@ -278,10 +278,10 @@ export const CollectionDeckSection: React.FC<CollectionDeckSectionProps> = ({
         </div>
 
         <div className="my-auto text-right">
-          <div className="font-serif-editorial text-4xl sm:text-6xl font-light text-[#12352C] tabular-nums">
+          <div className="font-num text-4xl sm:text-5xl font-medium tracking-tight text-[#12352C]">
             <span>{activeIndex + 1}</span>
             <span className="text-[#C8A97E] mx-1">/</span>
-            <span className="text-[#6A706B]/60 text-2xl sm:text-4xl">5</span>
+            <span className="text-[#6A706B]/60 text-2xl sm:text-3xl">5</span>
           </div>
         </div>
 

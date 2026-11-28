@@ -119,7 +119,7 @@ export const FooterCurtain: React.FC<FooterCurtainProps> = ({ onScrollTo }) => {
 
       {/* Monumental Edge-to-Edge Wordmark Curtain */}
       <div className="w-full overflow-hidden pt-2 pb-4 sm:pb-6 select-none pointer-events-none">
-        <div className="flex items-end justify-center w-full leading-[0.82] font-serif-editorial font-light tracking-[-0.04em] text-[#F6F3EC]">
+        <div className="flex items-end justify-center w-full leading-[0.82] font-serif-editorial font-medium tracking-[-0.04em] text-[#F6F3EC]">
           {WORDMARK_CHARS.map((ch, idx) => (
             <span
               key={idx}

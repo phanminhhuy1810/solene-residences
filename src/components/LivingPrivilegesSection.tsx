@@ -96,7 +96,7 @@ export const LivingPrivilegesSection: React.FC<LivingPrivilegesSectionProps> = (
               <span className="text-[10px] tracking-[0.26em] uppercase text-[#C8A97E] font-medium">
                 PHONG CÁCH SỐNG THƯỢNG LƯU
               </span>
-              <h2 className="text-3xl sm:text-5xl font-light tracking-[-0.025em] text-[#171B19] mt-3 mb-8">
+              <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-[#171B19] mt-3 mb-8">
                 Đặc quyền sống
               </h2>
 
@@ -138,7 +138,7 @@ export const LivingPrivilegesSection: React.FC<LivingPrivilegesSectionProps> = (
 
             {/* Bottom Giant Editorial Numeral */}
             <div className="hidden lg:flex items-baseline gap-4 pt-8">
-              <span className="font-serif-editorial text-[6.5rem] leading-none font-light text-[#12352C]/20 tabular-nums transition-all duration-500">
+              <span className="font-num text-[5.5rem] sm:text-[6.5rem] leading-none font-semibold tracking-[-0.04em] text-[#12352C]/20 transition-all duration-500">
                 {activePrivilege.num}
               </span>
               <span className="text-xs tracking-[0.2em] uppercase text-[#6A706B]">
@@ -174,7 +174,7 @@ export const LivingPrivilegesSection: React.FC<LivingPrivilegesSectionProps> = (
                   </span>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl font-light text-[#171B19] mt-2">
+                <h3 className="text-2xl sm:text-3xl font-medium text-[#171B19] mt-2">
                   {item.title}
                 </h3>
 

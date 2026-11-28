@@ -63,7 +63,7 @@ export const LegacyStatsSection: React.FC = () => {
           <span className="text-[10px] tracking-[0.26em] uppercase text-[#C8A97E] font-medium">
             CAM KẾT DI SẢN
           </span>
-          <h2 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-light tracking-[-0.025em] text-[#171B19] mt-3 leading-[1.15]">
+          <h2 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-medium tracking-[-0.025em] text-[#171B19] mt-3 leading-[1.15]">
             Kiến tạo chuẩn sống vượt thời gian.
           </h2>
         </div>
@@ -74,7 +74,7 @@ export const LegacyStatsSection: React.FC = () => {
             <div className="flex items-start gap-2">
               <span
                 ref={counterRef}
-                className="font-serif-editorial text-[6.5rem] sm:text-[8.5rem] font-light leading-[0.85] text-[#12352C] tabular-nums"
+                className="font-num text-[5.5rem] sm:text-[7.5rem] font-semibold tracking-[-0.04em] leading-[0.88] text-[#12352C]"
               >
                 0
               </span>

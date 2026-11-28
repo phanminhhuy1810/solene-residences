@@ -104,7 +104,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready, onScrollTo }) =
               SOLÈNE RESIDENCES • BÁN ĐẢO VEN SÔNG
             </p>
 
-            <h1 className="text-4xl sm:text-6xl lg:text-[4.4rem] font-light text-[#F6F3EC] leading-[1.08] tracking-[-0.025em]">
+            <h1 className="text-4xl sm:text-6xl lg:text-[4.3rem] font-medium text-[#F6F3EC] leading-[1.1] tracking-[-0.025em]">
               <span className="block overflow-hidden">
                 <span ref={line1Ref} className="block opacity-0">
                   Nơi ánh sáng tạc nên
@@ -113,7 +113,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready, onScrollTo }) =
               <span className="block overflow-hidden">
                 <span ref={line2Ref} className="block opacity-0">
                   tuyệt tác sống{' '}
-                  <em className="font-serif-editorial italic font-normal text-[#E7D8BE] text-[1.12em]">
+                  <em className="font-serif-editorial italic font-semibold text-[#E7D8BE] text-[1.08em]">
                     độc bản.
                   </em>
                 </span>

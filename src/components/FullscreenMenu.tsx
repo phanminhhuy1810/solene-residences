@@ -138,7 +138,7 @@ export const FullscreenMenu: React.FC<FullscreenMenuProps> = ({
                 <span className="text-xs font-mono text-[#C8A97E] tracking-widest">
                   0{idx + 1}
                 </span>
-                <span className="text-3xl sm:text-5xl lg:text-[3.5rem] font-light tracking-[-0.02em] leading-[1.15]">
+                <span className="text-3xl sm:text-5xl lg:text-[3.4rem] font-medium tracking-[-0.02em] leading-[1.15]">
                   {item.label}
                 </span>
                 <ArrowUpRight
