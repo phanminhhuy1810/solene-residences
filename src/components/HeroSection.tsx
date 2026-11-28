@@ -38,7 +38,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready, onScrollTo }) =
   }, []);
 
   useLayoutEffect(() => {
-    if (!ready) return;
+    if (!ready || !eyebrowRef.current) return;
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ delay: 0.06 });
       tl.fromTo(

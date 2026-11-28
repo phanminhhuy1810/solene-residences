@@ -25,8 +25,11 @@ export const PreloaderArch: React.FC<PreloaderArchProps> = ({ onComplete }) => {
   const counterRef = useRef<HTMLSpanElement>(null);
   const phaseRef = useRef<HTMLSpanElement>(null);
   const [done, setDone] = useState(false);
+  const onCompleteRef = useRef(onComplete);
+  onCompleteRef.current = onComplete;
 
   useEffect(() => {
+    if (!containerRef.current || !archHoleRef.current) return;
     const ctx = gsap.context(() => {
       const counter = { val: 0 };
 
@@ -58,7 +61,7 @@ export const PreloaderArch: React.FC<PreloaderArchProps> = ({ onComplete }) => {
       const tl = gsap.timeline({
         onComplete: () => {
           setDone(true);
-          onComplete();
+          onCompleteRef.current();
         },
       });
 
@@ -176,7 +179,7 @@ export const PreloaderArch: React.FC<PreloaderArchProps> = ({ onComplete }) => {
     }, containerRef);
 
     return () => ctx.revert();
-  }, [onComplete]);
+  }, []);
 
   if (done) return null;
 
